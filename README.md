@@ -1,3 +1,5 @@
+**한국어** | [日本語](README.ja.md) | [English](README.en.md)
+
 # 📋 채용공고 속성별 북마크·지원 차이 분석
 
 채용 플랫폼의 공고·지원·북마크·기업 데이터와 2022~2023년 로그를 분석해, **어떤 공고 조건이 지원자 유입과 관련되는지** 확인하고 이를 바탕으로 **공고 게시 전 점검 가이드와 플랫폼 개선안**을 제안한 팀 프로젝트(5인)입니다.
@@ -94,16 +96,12 @@
 
 ```bash
 pip install -r requirements.txt
-
-# 1) 지원 기준 통합 테이블 만들기 (용량이 100MB를 넘어 저장소에 포함하지 않음)
-jupyter nbconvert --to notebook --execute notebooks/02_integration/integrated_application.ipynb
-
-# 2) 분석 노트북 열기
 jupyter notebook notebooks/03_analysis.ipynb
 ```
 
-- `data/processed/`에 정제 데이터와 `integrated_job.csv`가 들어 있어, 위 두 단계만으로 분석을 다시 실행할 수 있습니다.
-- 로그 기반 분석(4.2장 지원 전 탐색 행동, 6.2장 로그 요청량)은 원본 로그가 커서 저장소에 넣지 않았습니다. `data/logs/`에 파일을 넣으면 해당 셀이 실행되고, 없으면 건너뜁니다. 결과는 [보고서](docs/report.pdf) 4.2장·6.2장에 있습니다.
+- 데이터는 교육 과정에서 제공된 자료라 저장소에 포함하지 않았습니다. 노트북은 실행 결과가 저장된 상태라 결과를 바로 볼 수 있습니다.
+- 처음부터 실행하려면 `data/raw/`에 원본 데이터를 넣고 `01_preprocessing` → `02_integration` → `03_analysis` 순서로 실행하세요.
+- 로그 기반 분석(4.2장 지원 전 탐색 행동, 6.2장 로그 요청량)은 `data/logs/`가 비어 있으면 건너뜁니다. 결과는 [보고서](docs/report.pdf) 4.2장·6.2장에 있습니다.
 
 ## 참고
 
